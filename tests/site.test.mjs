@@ -58,3 +58,14 @@ test('campos opcionais vazios não aparecem na mensagem', async () => {
   assert.doesNotMatch(message, /Como conheceu/);
   assert.doesNotMatch(message, /Expectativa/);
 });
+
+test('experiência móvel usa respiro lateral e respeita a área segura', async () => {
+  const [html, css] = await Promise.all([
+    readFile(new URL('index.html', root), 'utf8'),
+    readFile(new URL('styles.css', root), 'utf8'),
+  ]);
+
+  assert.match(html, /name="viewport" content="width=device-width, initial-scale=1"/);
+  assert.match(css, /--mobile-gutter:\s*28px/);
+  assert.match(css, /env\(safe-area-inset-bottom\)/);
+});
